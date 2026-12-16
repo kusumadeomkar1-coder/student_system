@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>विद्यार्थी डिलीट करा | Delete Student</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow-sm border-0 text-center">
+                    <div class="card-body p-5">
+                        <!-- डिलीट आयकॉन किंवा वॉर्निंग -->
+                        <div class="text-danger mb-4">
+                            <span class="fs-1">⚠️</span>
+                        </div>
+                        <h3 class="card-title text-dark h4 mb-3">तुम्हाला नक्की डिलीट करायचे आहे का?</h3>
+                        <p class="text-muted mb-4">
+                            तुम्ही <strong>{{ student.first_name }} {{ student.last_name }}</strong> चा रेकॉर्ड डिलीट करत आहात. ही क्रिया परत मिळवता येणार नाही.
+                        </p>
+                        
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="d-flex justify-content-center gap-3">
+                                <a href="{% url 'student_list' %}" class="btn btn-secondary px-4">नाही, मागे जा</a>
+                                <button type="submit" class="btn btn-danger px-4 fw-bold">होय, डिलीट करा</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
